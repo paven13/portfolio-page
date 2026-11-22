@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #05070A;
+  --color-surface-raised: #0B0F14;
+  --color-surface-card: #111821;
+  --color-surface-hover: #17212D;
+  --color-frost: #F2F6FA;
+  --color-frost-muted: #9AA7B4;
+  --color-lime: #B6FF00;
+  --color-lime-hover: #9de000;
+  --color-lime-glow: rgba(182, 255, 0, 0.15);
+  --color-border-subtle: rgba(242, 246, 250, 0.08);
+  --color-border-hover: rgba(182, 255, 0, 0.35);
+
+  --font-heading: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+html, body {
+  background-color: #05070A;
+  color: #F2F6FA;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* Subtle background grid pattern */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(242, 246, 250, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 246, 250, 0.03) 1px, transparent 1px);
+}
+
+/* Neon glow utility */
+.glow-lime {
+  box-shadow: 0 0 25px rgba(182, 255, 0, 0.22);
+}
+
+.glow-lime-sm {
+  box-shadow: 0 0 12px rgba(182, 255, 0, 0.18);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #05070A;
+}
+::-webkit-scrollbar-thumb {
+  background: #17212D;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B6FF00;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
