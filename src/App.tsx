@@ -1,30 +1,23 @@
-import { useState } from "react";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
-import { Services } from "./components/Services";
 import { SelectedWork } from "./components/SelectedWork";
+import { Services } from "./components/Services";
 import { Process } from "./components/Process";
 import { About } from "./components/About";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 
 export function App() {
-  const [selectedService, setSelectedService] = useState<string | undefined>(undefined);
-
-  const handleSelectService = (serviceTitle: string) => {
-    setSelectedService(serviceTitle);
-  };
-
   return (
-    <div className="min-h-screen bg-[#05070A] text-[#F2F6FA] bg-grid-pattern selection:bg-[#B6FF00] selection:text-[#05070A] relative">
-      <Navbar onSelectProjectType={handleSelectService} />
+    <div className="min-h-screen bg-[#05070A] text-[#F2F6FA] font-sans selection:bg-[#B6FF00] selection:text-[#05070A] w-full overflow-x-hidden">
+      <Navbar />
       <main>
         <Hero />
-        <Services onSelectService={handleSelectService} />
         <SelectedWork />
+        <Services />
         <Process />
         <About />
-        <Contact selectedService={selectedService} />
+        <Contact />
       </main>
       <Footer />
     </div>

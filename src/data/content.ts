@@ -3,38 +3,36 @@ export interface NavLink {
   href: string;
 }
 
-export interface ServiceItem {
-  id: string;
-  title: string;
-  badge: string;
-  description: string;
-  deliverables: string[];
-  idealFor: string;
+export interface ServiceRow {
+  index: string;
+  name: string;
+  scope: string;
+  detail: string;
 }
 
-export interface ProjectItem {
-  id: string;
+export interface ProjectEntry {
+  index: string;
   title: string;
-  outcome: string;
-  description: string;
-  techTags: string[];
+  category: string;
+  year: string;
+  summary: string;
+  challenge: string;
+  stack: string[];
   githubUrl: string;
   liveUrl?: string;
-  statusBadge: string;
-  keyFeature: string;
+  isConcept?: boolean;
 }
 
-export interface ProcessStep {
-  step: string;
-  title: string;
-  tagline: string;
-  description: string;
-  durationEstimate: string;
+export interface ProcessRow {
+  number: string;
+  phase: string;
+  timeline: string;
+  deliverable: string;
 }
 
-export interface SkillCategory {
+export interface ToolColumn {
   category: string;
-  skills: { name: string; level?: string }[];
+  items: string[];
 }
 
 export interface SiteContent {
@@ -45,17 +43,12 @@ export interface SiteContent {
     tagline: string;
     subline: string;
     availability: string;
-    isAvailable: boolean;
-    // Discovered from GitHub commits & academic records:
     email: string;
-    // Optional contact details:
-    phoneWhatsApp: string; // Marked placeholder
+    phoneWhatsApp: string;
     location: string;
     college: string;
-    educationDegree: string;
-    resumePath: string; // Marked placeholder
-    photoPath: string | null; // Set to null to use initials avatar "KS"
-    socialLinks: {
+    degree: string;
+    social: {
       github: string;
       linkedin: string;
       blog: string;
@@ -64,96 +57,64 @@ export interface SiteContent {
   };
   navigation: NavLink[];
   hero: {
-    badge: string;
-    headline: {
-      lead: string;
-      highlight: string;
-      tail: string;
-    };
-    subheadline: string;
-    ctaPrimary: {
-      label: string;
-      href: string;
-    };
-    ctaSecondary: {
-      label: string;
-      href: string;
-    };
-    trustPoints: { label: string; detail: string }[];
+    headline: string;
+    subline: string;
+    ctaPrimary: { label: string; href: string };
+    ctaSecondary: { label: string; href: string };
   };
   services: {
-    sectionBadge: string;
-    sectionTitle: string;
-    sectionSubtitle: string;
-    items: ServiceItem[];
+    title: string;
+    rows: ServiceRow[];
   };
-  projects: {
-    sectionBadge: string;
-    sectionTitle: string;
-    sectionSubtitle: string;
-    items: ProjectItem[];
+  work: {
+    title: string;
+    rows: ProjectEntry[];
   };
   process: {
-    sectionBadge: string;
-    sectionTitle: string;
-    sectionSubtitle: string;
-    steps: ProcessStep[];
+    title: string;
+    rows: ProcessRow[];
   };
   about: {
-    sectionBadge: string;
-    sectionTitle: string;
-    bioParagraphs: string[];
-    values: { title: string; desc: string }[];
-    skillsGrid: SkillCategory[];
-    certificationsNotice: string;
+    title: string;
+    headline: string;
+    paragraphs: string[];
+    tools: ToolColumn[];
   };
   contact: {
-    sectionBadge: string;
-    sectionTitle: string;
-    sectionSubtitle: string;
-    formspreeEndpoint: string; // Formspree URL or placeholder
+    title: string;
+    email: string;
+    subline: string;
+    formspreeEndpoint: string;
     projectTypes: string[];
-    availabilityNote: string;
   };
   footer: {
-    statement: string;
-    copyrightText: string;
+    colophon: string;
+    copyright: string;
   };
 }
 
 export const CONTENT: SiteContent = {
   personal: {
-    name: "Keshika K S",
+    name: "KESHIKA K S",
     monogram: "KS",
     role: "Freelance Website Developer",
-    tagline: "I build fast, modern websites that help small businesses and startups turn visitors into paying clients.",
-    subline: "Second-year IT student with a sharp engineering discipline. Direct communication, clean modern UI, and zero corporate bloat.",
-    availability: "Available for new freelance projects",
-    isAvailable: true,
+    tagline: "Websites that work as hard as you do.",
+    subline: "I build websites for small businesses and founders. Direct communication, clean engineering, no agency layers.",
+    availability: "Available for projects — Q4 2026",
 
-    // Details populated from verified GitHub repository commits:
-    // Email: keshikaks.25it@kongu.edu
-    // TODO: [EMAIL] Replace with personal custom domain email or preferred client inbox if different
+    // Verified academic git commit identity:
+    // TODO: [EMAIL] Update to personal domain email if different
     email: "keshikaks.25it@kongu.edu",
 
-    // TODO: [OPTIONAL] Add WhatsApp/phone number if you wish to offer instant messaging to prospective clients
-    phoneWhatsApp: "+91 (TODO: Add WhatsApp/Phone)",
+    // TODO: [OPTIONAL] Add direct WhatsApp or phone number
+    phoneWhatsApp: "+91 [TODO: Phone / WhatsApp]",
 
-    // Verified: Kongu Engineering College is located in Perundurai / Erode, Tamil Nadu, India
-    location: "Erode, Tamil Nadu, India (Available worldwide / remote)",
-
-    // Verified: B.Tech Information Technology, 2nd Year at Kongu Engineering College
+    // Verified: Kongu Engineering College, Perundurai / Erode, Tamil Nadu, India
+    location: "Erode, Tamil Nadu, India · Remote worldwide",
     college: "Kongu Engineering College",
-    educationDegree: "B.Tech Information Technology (2nd Year)",
+    degree: "B.Tech Information Technology, 2nd Year",
 
-    // TODO: [PATH OR 'skip'] Set to local or hosted PDF path (e.g. '/resume.pdf') or keep empty to skip
-    resumePath: "",
-
-    // Set to null to render the sleek architectural 'KS' initials avatar
-    // TODO: [PATH OR 'none'] Provide image path if you want a profile photo (e.g. '/photo.jpg')
-    photoPath: null,
-
-    socialLinks: {
+    social: {
       github: "https://github.com/keshikaks",
       linkedin: "https://www.linkedin.com/in/keshika-k-s-06b9b93a9/",
       blog: "https://kesh0608.blogspot.com/",
@@ -162,7 +123,7 @@ export const CONTENT: SiteContent = {
   },
 
   navigation: [
-    { label: "Work", href: "#work" },
+    { label: "Index", href: "#work" },
     { label: "Services", href: "#services" },
     { label: "Process", href: "#process" },
     { label: "About", href: "#about" },
@@ -170,264 +131,190 @@ export const CONTENT: SiteContent = {
   ],
 
   hero: {
-    badge: "Available for freelance projects",
-    headline: {
-      lead: "I build fast, modern websites that",
-      highlight: "get you clients.",
-      tail: "",
-    },
-    subheadline:
-      "High-performance business sites, conversion-focused landing pages, and custom web applications for small businesses, founders, and creators. Clean code, mobile-first design, delivered on schedule.",
+    headline: "Websites that work as hard as you do.",
+    subline: "I build websites for small businesses and independent founders. Direct communication, clean engineering, no agency layers.",
     ctaPrimary: {
-      label: "Hire me / Start a project",
+      label: "Start a project",
       href: "#contact",
     },
     ctaSecondary: {
-      label: "View my work",
+      label: "View index ↓",
       href: "#work",
     },
-    trustPoints: [
-      { label: "100% Transparent", detail: "Honest student pricing & direct updates" },
-      { label: "Performance First", detail: "Sub-second load times & 90+ Lighthouse" },
-      { label: "Modern Stack", detail: "React, Next.js, TypeScript & Tailwind" },
+  },
+
+  work: {
+    title: "SELECTED WORK",
+    rows: [
+      {
+        index: "01",
+        title: "MEDBOX",
+        category: "Healthcare Platform",
+        year: "2026",
+        summary: "A full-stack medicine management system with daily dosage timelines, low-stock alerts, and read-only caregiver supervision.",
+        challenge: "What was hard: Enforcing strict server-side read-only role barriers for family caregivers (HTTP 403 on mutations) while maintaining idempotent real-time dose logging with Prisma and building strict guardrails so the Gemini assistant never diagnoses or prescribes.",
+        stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS", "Gemini API"],
+        githubUrl: "https://github.com/keshikaks/MEDBOX-",
+      },
+      {
+        index: "02",
+        title: "WEATHERGPT",
+        category: "Weather Interface",
+        year: "2026",
+        summary: "A weather forecast interface backed by MET Norway Locationforecast meteorological data and Groq/Qwen natural-language interpretation.",
+        challenge: "What was hard: Grounding conversational answers entirely in raw hourly forecast facts with zero model hallucination, reverse-geocoding coordinates, and strict caching of external meteorological requests.",
+        stack: ["React", "Vite", "TypeScript", "Python", "Flask", "MET Norway API", "Groq Qwen"],
+        githubUrl: "https://github.com/keshikaks/WeatherGPT",
+      },
+      {
+        index: "03",
+        title: "JOCKY",
+        category: "Scripting Language",
+        year: "2026",
+        summary: "A lightweight domain-specific scripting language designed for digital forensic triage and system analysis.",
+        challenge: "What was hard: Implementing a complete language execution pipeline from scratch in Rust—Lexer, recursive-descent Parser, AST, and Runtime—with reusable evidence variables for process listing, network connection tracking, and file hashing.",
+        stack: ["Rust", "Lexer", "Parser", "AST", "Runtime", "Systems Programming"],
+        githubUrl: "https://github.com/keshikaks/JOCKY",
+      },
+      {
+        index: "04",
+        title: "MP3 AUDIO COMPRESSOR",
+        category: "Audio Engineering Tool",
+        year: "2026",
+        summary: "A terminal audio compression and measurement system using FFmpeg's libmp3lame encoder to evaluate bitrate trade-offs.",
+        challenge: "What was hard: Constructing verified subprocess execution across five target bitrates (96 to 320 kbps), calculating exact byte-level storage savings without destructive file overwrites, and handling OS-native file dialogs.",
+        stack: ["Python", "FFmpeg libmp3lame", "Tkinter", "Unit Testing"],
+        githubUrl: "https://github.com/keshikaks/MP3-Audio-Compressor",
+      },
+      {
+        index: "05",
+        title: "SPEC WEBSITES",
+        category: "Concept Work",
+        year: "2026",
+        summary: "Editorial and commercial spec websites exploring layout structures, typography hierarchy, and interaction patterns for small businesses.",
+        challenge: "What was hard: Designing realistic brand architectures from scratch without relying on generic components, verifying responsive stress points, and preparing deployable demo environments.",
+        stack: ["React", "TypeScript", "Tailwind CSS", "Vite"],
+        githubUrl: "https://github.com/keshikaks",
+        isConcept: true,
+      },
     ],
   },
 
   services: {
-    sectionBadge: "What I Build",
-    sectionTitle: "Web development tailored for growth",
-    sectionSubtitle: "Whether launching a new venture or upgrading an outdated site, I deliver clean, responsive web solutions that establish trust instantly.",
-    items: [
+    title: "SERVICES",
+    rows: [
       {
-        id: "business-sites",
-        title: "Business Websites",
-        badge: "Most Popular",
-        description:
-          "Professional multi-page websites that build immediate authority for local businesses, service providers, and agencies.",
-        deliverables: [
-          "Responsive, mobile-optimized layouts",
-          "SEO fundamentals & metadata setup",
-          "Contact form & Google Maps integration",
-          "Fast hosting & domain configuration",
-        ],
-        idealFor: "Local businesses, consultants, agencies & professional services",
+        index: "01",
+        name: "Business Websites",
+        scope: "Multi-page company sites",
+        detail: "Clean, fast multi-page sites that explain what you do and make it easy for customers to contact you.",
       },
       {
-        id: "landing-pages",
-        title: "High-Converting Landing Pages",
-        badge: "Fast Turnaround",
-        description:
-          "Laser-focused, high-impact landing pages engineered to convert paid traffic and visitors into booked calls or newsletter subscribers.",
-        deliverables: [
-          "Above-the-fold value proposition design",
-          "Frictionless lead capture & CTA routing",
-          "Fast loading speeds to reduce bounce rates",
-          "Social proof & feature highlight blocks",
-        ],
-        idealFor: "Product launches, startups, events & marketing campaigns",
+        index: "02",
+        name: "Landing Pages",
+        scope: "Single-page campaign sites",
+        detail: "Single-page destinations designed around one specific action: booking a call, buying a product, or joining a list.",
       },
       {
-        id: "portfolio-sites",
-        title: "Portfolio & Personal Sites",
-        badge: "Bespoke Design",
-        description:
-          "Distinctive portfolio websites for creators, developers, designers, and founders who want to stand out from generic templates.",
-        deliverables: [
-          "Unique typography and dark/light styling",
-          "Dynamic project showcase & case studies",
-          "Interactive resume & timeline components",
-          "Content data architecture for easy updates",
-        ],
-        idealFor: "Freelancers, designers, developers & domain experts",
+        index: "03",
+        name: "Portfolio Sites",
+        scope: "Personal & creative sites",
+        detail: "Typographic, structured websites for founders, designers, and specialists who need their work taken seriously.",
       },
       {
-        id: "custom-web-apps",
-        title: "Custom Web Applications",
-        badge: "Full-Stack",
-        description:
-          "Interactive, dynamic frontend interfaces and functional web applications powered by robust backend APIs and databases.",
-        deliverables: [
-          "Authentication & role-based dashboard views",
-          "REST API & AI model integrations (Gemini, Groq)",
-          "Database modeling with PostgreSQL & Prisma",
-          "State management & responsive user workflows",
-        ],
-        idealFor: "Early-stage MVPs, internal productivity tools & SaaS prototypes",
-      },
-    ],
-  },
-
-  projects: {
-    sectionBadge: "Selected Work",
-    sectionTitle: "Real code. Measurable results.",
-    sectionSubtitle: "Every project represents genuine engineering—from compiler pipelines and AI integrations to full-stack healthcare platforms. No cookie-cutter templates.",
-    items: [
-      {
-        id: "medbox",
-        title: "MedBox (Medicine Memory)",
-        outcome: "Caregiver-supervised healthcare platform with AI-assisted dose tracking",
-        description:
-          "A full-stack medicine management system featuring daily dosage schedules, low-stock alerts, and read-only family caregiver supervision. Integrated with Google Gemini for guided medication assistance and Prisma ORM for idempotent dose logging.",
-        techTags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS", "Gemini AI"],
-        githubUrl: "https://github.com/keshikaks/MEDBOX-",
-        statusBadge: "Full-Stack Web App",
-        keyFeature: "Enforced server-side read-only caregiver security mode & AI chat assistant",
-      },
-      {
-        id: "weathergpt",
-        title: "WeatherGPT",
-        outcome: "Intelligent weather forecasting and outdoor activity planning interface",
-        description:
-          "A modern weather intelligence web app pairing MET Norway meteorological data with Groq/Qwen LLM interpretation. Translates live forecast data into practical recommendations for runs, picnics, and city-by-city weather comparisons without fabricating facts.",
-        techTags: ["React", "Vite", "TypeScript", "Python", "Flask", "MET Norway API", "Groq Qwen"],
-        githubUrl: "https://github.com/keshikaks/WeatherGPT",
-        statusBadge: "React + Python API",
-        keyFeature: "Dual-city forecast comparison & factual LLM activity planning",
-      },
-      {
-        id: "jocky",
-        title: "JOCKY",
-        outcome: "Domain-specific scripting language for digital forensic investigations",
-        description:
-          "A custom domain-specific language (DSL) built from scratch in Rust to simplify computer and network forensics. Features a full compiler pipeline: custom Lexer, recursive-descent Parser, Abstract Syntax Tree (AST), and Runtime for evidence extraction.",
-        techTags: ["Rust", "Lexer", "Parser", "AST", "Runtime", "Systems Programming"],
-        githubUrl: "https://github.com/keshikaks/JOCKY",
-        statusBadge: "Systems / Compiler",
-        keyFeature: "Reusable evidence variables & unified process, network, and file hashing operations",
-      },
-      {
-        id: "mp3-audio-compressor",
-        title: "MP3 Audio Compression System",
-        outcome: "Terminal-based audio re-encoding engine with bitrate benchmarking",
-        description:
-          "A Python-based compression and analysis engine leveraging FFmpeg's libmp3lame encoder. Re-encodes audio across 96–320 kbps bitrates, computing exact compression ratios, storage savings, and providing side-by-side playback validation.",
-        techTags: ["Python", "FFmpeg", "Audio Engineering", "Tkinter", "Unit Testing"],
-        githubUrl: "https://github.com/keshikaks/MP3-Audio-Compressor",
-        statusBadge: "Python Engine",
-        keyFeature: "True mathematical bitrate measurement & non-destructive audio comparison",
+        index: "04",
+        name: "Custom Web Applications",
+        scope: "Interactive tools & dashboards",
+        detail: "Dynamic frontend interfaces and authenticated dashboards backed by PostgreSQL and robust APIs.",
       },
     ],
   },
 
   process: {
-    sectionBadge: "How We Work",
-    sectionTitle: "A transparent, 4-step build process",
-    sectionSubtitle: "No jargon, no endless delays. You get clear milestones, preview links at each stage, and a website ready to launch on time.",
-    steps: [
+    title: "PROCESS",
+    rows: [
       {
-        step: "01",
-        title: "Discuss & Plan",
-        tagline: "Aligning on goals & audience",
-        description:
-          "We talk through your business goals, target clients, required pages, and references. You receive a clear scope, timeline, and quote before any code is written.",
-        durationEstimate: "Days 1–2",
+        number: "01",
+        phase: "Discuss & Scope",
+        timeline: "Days 1–2",
+        deliverable: "We define goals, scope, and target deadlines. You get a fixed quote and schedule before any code is written.",
       },
       {
-        step: "02",
-        title: "Wireframe & Design",
-        tagline: "Structure & visual identity",
-        description:
-          "I draft the layout structure, copy hierarchy, typography, and color scheme. You review an interactive design concept to ensure it matches your vision.",
-        durationEstimate: "Days 3–5",
+        number: "02",
+        phase: "Design & Structure",
+        timeline: "Days 3–5",
+        deliverable: "We establish typography, layout structure, and copy flow. You review a clickable layout draft.",
       },
       {
-        step: "03",
-        title: "Build & Optimize",
-        tagline: "Clean, accessible code",
-        description:
-          "I code the website using React, TypeScript, and modern CSS. Every page is checked for mobile responsiveness, 90+ Lighthouse speed scores, and WCAG AA contrast.",
-        durationEstimate: "Days 6–10",
+        number: "03",
+        phase: "Build & Test",
+        timeline: "Days 6–10",
+        deliverable: "I code the site with clean semantic HTML, TypeScript, and modern CSS, testing across mobile and desktop browsers.",
       },
       {
-        step: "04",
-        title: "Launch & Handoff",
-        tagline: "Domain setup & handover",
-        description:
-          "We connect your custom domain, test contact forms, set up SSL security, and verify search engine indexing. I provide simple documentation so you can update text easily.",
-        durationEstimate: "Day 11+",
+        number: "04",
+        phase: "Deploy & Handoff",
+        timeline: "Day 11+",
+        deliverable: "We connect your domain, configure DNS and contact forms, verify load speeds, and hand over complete repository access.",
       },
     ],
   },
 
   about: {
-    sectionBadge: "About Me",
-    sectionTitle: "A student mindset with professional standards",
-    bioParagraphs: [
-      "I am Keshika K S, a second-year Information Technology student at Kongu Engineering College. I started building software because I love taking complex problems—whether it's digital forensic analysis, audio encoding pipelines, or medicine adherence—and translating them into clean, functional tools.",
-      "As a freelance web developer, I work with small businesses, startup founders, and independent creators who want a modern web presence without agency bureaucracy. Because I'm early in my career, I lead with honesty: no exaggerated claims, no fake awards, and no cookie-cutter templates.",
-      "What you get instead is high-velocity execution, modern web architecture (React, TypeScript, Tailwind), fast turnaround times, and total dedication to making your project succeed.",
+    title: "ABOUT",
+    headline: "Second-year IT student at Kongu Engineering College. I learn by shipping.",
+    paragraphs: [
+      "I build software because I enjoy taking messy real-world problems—like medicine adherence, digital forensic triage, or audio compression—and reducing them to clear, working code.",
+      "As a freelance developer, I work directly with small businesses and independent founders. No agency layers, no account managers, and no inflated promises. You talk to the person writing every line of code.",
+      "I care about hard edges, fast load times, and typography that respects the reader. When you hire me, you get focused execution and code you actually own.",
     ],
-    values: [
+    tools: [
       {
-        title: "Direct Communication",
-        desc: "You speak directly with the developer building your site. Regular async updates, quick responses, and no middleman.",
-      },
-      {
-        title: "Speed & Performance",
-        desc: "Bloated sites lose customers. I write lean semantic code with sub-second load times and zero unnecessary dependencies.",
-      },
-      {
-        title: "Clean Ownership",
-        desc: "You own 100% of your code, repository, and design assets from day one. No vendor lock-in.",
-      },
-    ],
-    skillsGrid: [
-      {
-        category: "Frontend Development",
-        skills: [
-          { name: "React / Next.js" },
-          { name: "TypeScript" },
-          { name: "Tailwind CSS" },
-          { name: "Semantic HTML5 / Accessible CSS3" },
-          { name: "Responsive Mobile-First UI" },
-          { name: "Vite & Modern Tooling" },
+        category: "Core Technologies",
+        items: [
+          "TypeScript",
+          "React & Next.js",
+          "Tailwind CSS",
+          "Python & Flask",
+          "Rust",
+          "Java & Spring Boot",
+          "PostgreSQL & Prisma",
+          "Semantic HTML & CSS",
         ],
       },
       {
-        category: "Backend & Systems",
-        skills: [
-          { name: "Python / Flask" },
-          { name: "Rust (Compilers & DSLs)" },
-          { name: "Java / Spring Boot" },
-          { name: "PostgreSQL & Prisma ORM" },
-          { name: "RESTful API Integration" },
-        ],
-      },
-      {
-        category: "Practices & Workflows",
-        skills: [
-          { name: "Git & GitHub Collaboration" },
-          { name: "Lighthouse Performance (90+)" },
-          { name: "WCAG AA Accessibility" },
-          { name: "Vercel / GitHub Pages CI/CD" },
-          { name: "API & Unit Testing" },
+        category: "Tools & Practices",
+        items: [
+          "Git & GitHub Workflows",
+          "Vite & Node.js Tooling",
+          "RESTful API Integration",
+          "FFmpeg Audio Pipelines",
+          "Terminal & Shell Scripting",
+          "WCAG AA Contrast Testing",
+          "Responsive Layout Debugging",
+          "GitHub Actions CI/CD",
         ],
       },
     ],
-    // TODO: [PASTE OR "none yet"] Add any new hackathons, competitive rankings, or certifications here
-    certificationsNotice: "Academic projects and engineering builds verified on GitHub. Open for hackathon collaborations and production client engagements.",
   },
 
   contact: {
-    sectionBadge: "Get in Touch",
-    sectionTitle: "Let's build something remarkable together.",
-    sectionSubtitle: "Have a website in mind or need a redesign? Tell me about your project, timeline, and goals. I'll get back to you within 24 hours with ideas and a straightforward estimate.",
-    // Formspree endpoint placeholder:
-    // TODO: [EMAIL/FORMSPREE] Replace with your Formspree endpoint e.g., "https://formspree.io/f/your_form_id"
+    title: "CONTACT",
+    email: "keshikaks.25it@kongu.edu",
+    subline: "Have a website in mind or need an honest estimate? Write directly, or submit the form below. I respond within 24 hours.",
+    // TODO: [EMAIL/FORMSPREE] Paste your Formspree endpoint e.g., "https://formspree.io/f/your_form_id"
     formspreeEndpoint: "https://formspree.io/f/TODO_ADD_FORMSPREE_ID",
     projectTypes: [
       "Business Website",
       "Landing Page",
       "Portfolio Site",
       "Custom Web Application",
-      "Website Redesign / Speed Optimization",
       "Other / Consultation",
     ],
-    availabilityNote: "Currently accepting freelance projects for this month · Based in Erode, India (IST / UTC+5:30) · Open to remote & global clients",
   },
 
   footer: {
-    statement: "Crafted with precision by Keshika K S using React, TypeScript, and Tailwind CSS. Hosted on GitHub Pages.",
-    copyrightText: `© ${new Date().getFullYear()} Keshika K S. All rights reserved.`,
+    colophon: "Designed & coded by Keshika K S with React, TypeScript, and Tailwind CSS. Hosted on GitHub Pages.",
+    copyright: `© ${new Date().getFullYear()} Keshika K S. All rights reserved.`,
   },
 };
