@@ -77,10 +77,34 @@ export const Contact: React.FC = () => {
               </span>
               <a
                 href={`mailto:${CONTENT.personal.email}`}
-                className="font-display font-black text-xl sm:text-3xl md:text-4xl lg:text-[2.75rem] tracking-tight underline hover:bg-[#B6FF00] transition-colors p-1 -ml-1 inline-block"
+                className="font-display font-black text-xl sm:text-3xl md:text-4xl lg:text-[2.5rem] tracking-tight underline hover:bg-[#B6FF00] transition-colors p-1 -ml-1 inline-block break-all sm:break-normal"
               >
-                keshikaks.25it<span className="text-[#05070A]/60">@</span>kongu.edu
+                keshika0608<span className="text-[#05070A]/60">@</span>gmail.com
               </a>
+            </div>
+
+            {/* Direct Phone & WhatsApp section */}
+            <div>
+              <span className="font-mono text-xs uppercase tracking-widest text-[#05070A]/60 block mb-2">
+                Direct Line / WhatsApp
+              </span>
+              <div className="flex flex-wrap items-baseline gap-4">
+                <a
+                  href={`tel:${CONTENT.personal.phoneRaw}`}
+                  className="font-display font-bold text-xl sm:text-2xl text-[#05070A] underline hover:bg-[#B6FF00] transition-colors p-1 -ml-1 inline-block"
+                >
+                  {CONTENT.personal.phoneFormatted}
+                </a>
+                <a
+                  href={CONTENT.personal.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-xs uppercase tracking-wider font-bold bg-[#05070A] text-[#F2F6FA] hover:bg-[#B6FF00] hover:text-[#05070A] px-3 py-1.5 transition-colors inline-flex items-center gap-1.5"
+                >
+                  <span>Chat on WhatsApp</span>
+                  <span>→</span>
+                </a>
+              </div>
             </div>
 
             <p className="font-sans text-base sm:text-lg text-[#05070A]/80 leading-relaxed max-w-lg">

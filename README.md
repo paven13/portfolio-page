@@ -20,13 +20,13 @@ Built with **React 19**, **Vite**, **TypeScript**, and **Tailwind CSS**.
 - **Styling:** Tailwind CSS v4
 - **Icons:** Lucide React
 - **Typography:**
-  - Headings: `Space Grotesk`
-  - Body: `Inter`
-  - Code & Monospace: `JetBrains Mono`
+  - Headings: `Archivo`
+  - Body: `Instrument Sans`
+  - Code & Monospace: `Geist Mono`
 - **Color Palette (Strict):**
-  - **Midnight Black:** `#05070A` (canvas), `#0B0F14` & `#111821` (surfaces & cards)
-  - **Frost White:** `#F2F6FA` (primary text), `#9AA7B4` (muted labels)
-  - **Neon Lime:** `#B6FF00` (accent only: CTAs, glowing highlights, focus rings)
+  - **Midnight Black:** `#05070A` (canvas)
+  - **Frost White:** `#F2F6FA` (primary text & light alternating bands)
+  - **Neon Lime:** `#B6FF00` (scarce accent only: solid block highlights, hover fills, CTAs)
 
 ---
 
@@ -89,11 +89,10 @@ To deploy:
 
 ---
 
-## 📝 Placeholders to Customize (TODOs)
+## 📝 Contact & Placeholders
 
-The following items are marked with `TODO` in `src/data/content.ts`:
-- **Email:** Currently set to `keshikaks.25it@kongu.edu`. Replace with a custom domain email if desired.
-- **Formspree:** Set `formspreeEndpoint` to your Formspree form ID to receive emails directly from the contact form (or keep the automatic `mailto:` fallback).
-- **Phone / WhatsApp:** Optional instant chat link for clients.
+- **Email:** `keshika0608@gmail.com`
+- **Phone:** `+91 87543 81340` (WhatsApp direct integration included)
+- **Formspree:** Set `formspreeEndpoint` in `src/data/content.ts` to your Formspree form ID to receive messages directly (or rely on the built-in `mailto:` direct email client fallback).
 - **Resume PDF:** Optional path to a PDF file in `public/` (e.g. `/resume.pdf`).
 - **Profile Photo:** Currently using a sleek architectural `KS` initials avatar plate. Add a photo file to `public/` if desired.

@@ -44,7 +44,9 @@ export interface SiteContent {
     subline: string;
     availability: string;
     email: string;
-    phoneWhatsApp: string;
+    phoneFormatted: string;
+    phoneRaw: string;
+    whatsappUrl: string;
     location: string;
     college: string;
     degree: string;
@@ -83,6 +85,9 @@ export interface SiteContent {
   contact: {
     title: string;
     email: string;
+    phoneFormatted: string;
+    phoneRaw: string;
+    whatsappUrl: string;
     subline: string;
     formspreeEndpoint: string;
     projectTypes: string[];
@@ -102,14 +107,11 @@ export const CONTENT: SiteContent = {
     subline: "I build websites for small businesses and founders. Direct communication, clean engineering, no agency layers.",
     availability: "Available for projects — Q4 2026",
 
-    // Verified academic git commit identity:
-    // TODO: [EMAIL] Update to personal domain email if different
-    email: "keshikaks.25it@kongu.edu",
+    email: "keshika0608@gmail.com",
+    phoneFormatted: "+91 87543 81340",
+    phoneRaw: "+918754381340",
+    whatsappUrl: "https://wa.me/918754381340",
 
-    // TODO: [OPTIONAL] Add direct WhatsApp or phone number
-    phoneWhatsApp: "+91 [TODO: Phone / WhatsApp]",
-
-    // Verified: Kongu Engineering College, Perundurai / Erode, Tamil Nadu, India
     location: "Erode, Tamil Nadu, India · Remote worldwide",
     college: "Kongu Engineering College",
     degree: "B.Tech Information Technology, 2nd Year",
@@ -300,9 +302,12 @@ export const CONTENT: SiteContent = {
 
   contact: {
     title: "CONTACT",
-    email: "keshikaks.25it@kongu.edu",
-    subline: "Have a website in mind or need an honest estimate? Write directly, or submit the form below. I respond within 24 hours.",
-    // TODO: [EMAIL/FORMSPREE] Paste your Formspree endpoint e.g., "https://formspree.io/f/your_form_id"
+    email: "keshika0608@gmail.com",
+    phoneFormatted: "+91 87543 81340",
+    phoneRaw: "+918754381340",
+    whatsappUrl: "https://wa.me/918754381340",
+    subline: "Have a website in mind or need an honest estimate? Call, WhatsApp, write directly, or submit the form below. I respond within 24 hours.",
+    // TODO: [FORMSPREE] Paste your Formspree endpoint e.g., "https://formspree.io/f/your_form_id"
     formspreeEndpoint: "https://formspree.io/f/TODO_ADD_FORMSPREE_ID",
     projectTypes: [
       "Business Website",

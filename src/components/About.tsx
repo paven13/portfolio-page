@@ -55,6 +55,23 @@ export const About: React.FC = () => {
                     {CONTENT.personal.location}
                   </span>
                 </div>
+                <div>
+                  <span className="text-[10px] uppercase tracking-wider block text-[#9AA7B4]/60">
+                    Direct Contact
+                  </span>
+                  <a
+                    href={`mailto:${CONTENT.personal.email}`}
+                    className="text-[#F2F6FA] hover:text-[#B6FF00] underline block"
+                  >
+                    {CONTENT.personal.email}
+                  </a>
+                  <a
+                    href={`tel:${CONTENT.personal.phoneRaw}`}
+                    className="text-[#9AA7B4] hover:text-[#B6FF00] underline block mt-0.5"
+                  >
+                    {CONTENT.personal.phoneFormatted}
+                  </a>
+                </div>
               </div>
             </div>
 
