@@ -9,44 +9,6 @@ export const SelectedWork: React.FC = () => {
     setExpandedIndex(expandedIndex === index ? null : index);
   };
 
-  const getCodeSnippet = (index: string) => {
-    switch (index) {
-      case "01":
-        return `// MedBox RBAC: Caregiver Mutation Blocker
-if (session.user.role === 'CAREGIVER') {
-  return Response.json(
-    { error: 'Caregiver mode is strictly read-only' },
-    { status: 403 }
-  );
-}`;
-      case "02":
-        return `// WeatherGPT: Grounded Forecast Fetch
-const coords = truncateToFourDecimals(lat, lon);
-const forecast = await fetchMetNorway(coords, {
-  cacheHours: 3,
-  userAgent: 'WeatherGPT/1.0 (github.com/keshikaks)'
-});`;
-      case "03":
-        return `# JOCKY DSL: Digital Forensics Script
-the evidence = "syslog.bin"
-system.info()
-process.list()
-file.hash(evidence)`;
-      case "04":
-        return `# MP3 Compressor: Verified Bitrate Benchmarks
-bitrates = [96, 128, 192, 256, 320] # kbps
-# Measured space savings: 128kbps -> ~58.4% saved
-# ffmpeg -i input.mp3 -codec:a libmp3lame -b:a 128k`;
-      case "05":
-        return `// Concept Work: Spec Client Prototypes
-// Labeled honestly: spec exploratory builds
-// Target: Small businesses & independent agencies
-// [TODO: Link live spec deployments when ready]`;
-      default:
-        return null;
-    }
-  };
-
   return (
     <section id="work" className="bg-[#F2F6FA] text-[#05070A] py-20 sm:py-28 border-b border-[#05070A]/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -72,7 +34,6 @@ bitrates = [96, 128, 192, 256, 320] # kbps
         <div className="border-t border-[#05070A]/20">
           {CONTENT.work.rows.map((project: ProjectEntry) => {
             const isExpanded = expandedIndex === project.index;
-            const snippet = getCodeSnippet(project.index);
 
             return (
               <div
@@ -108,78 +69,21 @@ bitrates = [96, 128, 192, 256, 320] # kbps
 
                 {/* Expanded Case Details Drawer */}
                 {isExpanded && (
-                  <div className="px-4 sm:px-12 pb-10 pt-4 bg-[#F2F6FA] border-t border-[#05070A]/10">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4">
-                      {/* Left: Summary & Engineering Hardship */}
-                      <div className="lg:col-span-7 space-y-6">
-                        <div>
-                          <span className="font-mono text-xs uppercase tracking-widest text-[#05070A]/50 block mb-1">
-                            System Purpose
-                          </span>
-                          <p className="text-sm sm:text-base font-sans text-[#05070A] leading-relaxed">
-                            {project.summary}
-                          </p>
-                        </div>
+                  <div className="px-4 sm:px-12 pb-8 pt-6 bg-[#F2F6FA] border-t border-[#05070A]/10">
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                      <p className="text-sm sm:text-base font-sans text-[#05070A] leading-relaxed max-w-2xl">
+                        {project.summary}
+                      </p>
 
-                        <div>
-                          <span className="font-mono text-xs uppercase tracking-widest text-[#05070A]/50 block mb-1">
-                            Engineering Hardship
-                          </span>
-                          <p className="text-xs sm:text-sm font-sans text-[#05070A] leading-relaxed bg-[#05070A]/5 p-4 border-l-2 border-[#05070A]">
-                            {project.challenge}
-                          </p>
-                        </div>
-
-                        {/* Stack tags */}
-                        <div>
-                          <span className="font-mono text-xs uppercase tracking-widest text-[#05070A]/50 block mb-2">
-                            Technologies
-                          </span>
-                          <div className="flex flex-wrap gap-1.5">
-                            {project.stack.map((tech, idx) => (
-                              <span
-                                key={idx}
-                                className="font-mono text-[11px] px-2.5 py-1 border border-[#05070A]/20 bg-white"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Right: Actual Code / Logic Proof Block */}
-                      <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
-                        {snippet && (
-                          <div className="bg-[#05070A] text-[#F2F6FA] p-4 font-mono text-[11px] leading-relaxed overflow-x-auto border border-[#05070A]">
-                            <div className="text-[#9AA7B4] text-[10px] pb-2 border-b border-[#F2F6FA]/15 uppercase tracking-widest flex justify-between">
-                              <span>Source Snippet</span>
-                              <span>{project.stack[0]}</span>
-                            </div>
-                            <pre className="pt-3 text-[#B6FF00]">
-                              <code>{snippet}</code>
-                            </pre>
-                          </div>
-                        )}
-
-                        <div className="pt-2">
-                          {project.isConcept ? (
-                            <div className="p-3 bg-white border border-[#05070A]/20 font-mono text-xs text-[#05070A]">
-                              <strong>Concept Project Notice:</strong> Exploratory spec design for upcoming client practices. Labeled transparently as concept work.
-                            </div>
-                          ) : (
-                            <a
-                              href={project.githubUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#05070A] underline hover:bg-[#B6FF00] hover:no-underline p-1.5 transition-colors"
-                            >
-                              <span>Inspect Repository on GitHub</span>
-                              <span>→</span>
-                            </a>
-                          )}
-                        </div>
-                      </div>
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#05070A] underline hover:bg-[#B6FF00] hover:no-underline p-1.5 transition-colors shrink-0"
+                      >
+                        <span>Inspect Repository on GitHub</span>
+                        <span>→</span>
+                      </a>
                     </div>
                   </div>
                 )}
