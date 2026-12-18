@@ -1,0 +1,80 @@
+# Freelance Web Developer Portfolio
+
+A high-performance, dark-first freelance portfolio website built with **React 19**, **Vite**, **TypeScript**, and **Tailwind CSS v4**.
+
+---
+
+## Tech Stack & Design System
+
+- **Framework:** Vite + React 19 + TypeScript
+- **Styling:** Tailwind CSS v4
+- **Icons:** Lucide React
+- **Typography:**
+  - Headings: `Archivo`
+  - Body: `Instrument Sans`
+  - Code & Monospace: `Geist Mono`
+- **Color Palette:**
+  - **Midnight Black:** `#05070A` (canvas)
+  - **Frost White:** `#F2F6FA` (primary text & light alternating bands)
+  - **Neon Lime:** `#B6FF00` (accent highlights, hover fills, CTAs)
+
+---
+
+## Content Architecture
+
+All site copy, personal bio, contact details, services, projects, and process steps live in one typed data file:
+
+- `src/data/content.ts`
+
+---
+
+## Local Development
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/paven13/portfolio-page.git
+   cd portfolio-page
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Start local dev server:**
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:5173` in your browser.
+
+4. **Build for production:**
+   ```bash
+   npm run build
+   ```
+
+5. **Lint:**
+   ```bash
+   npm run lint
+   ```
+
+6. **Preview production build locally:**
+   ```bash
+   npm run preview
+   ```
+
+---
+
+## GitHub Pages Deployment
+
+A GitHub Actions workflow is configured at `.github/workflows/deploy.yml`.
+
+To deploy:
+1. Push your changes to `main`:
+   ```bash
+   git add .
+   git commit -m "Update portfolio site"
+   git push origin main
+   ```
+2. In your GitHub repository:
+   - Go to **Settings** > **Pages**.
+   - Under **Build and deployment** > **Source**, choose **GitHub Actions**.

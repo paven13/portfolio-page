@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://keshikaks.github.io/sitemap.xml

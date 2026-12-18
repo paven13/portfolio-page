@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #05070A;
+  --color-frost: #F2F6FA;
+  --color-lime: #B6FF00;
+
+  --font-display: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Geist Mono", monospace;
+}
+
+html, body {
+  background-color: #05070A;
+  color: #F2F6FA;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* Hairline border utilities */
+.border-hairline-dark {
+  border-color: rgba(5, 7, 10, 0.18);
+}
+
+.border-hairline-light {
+  border-color: rgba(242, 246, 250, 0.14);
+}
+
+/* Page load text reveal animation */
+@keyframes maskRise {
+  from {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.reveal-text {
+  animation: maskRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.reveal-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.reveal-delay-2 {
+  animation-delay: 0.22s;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #05070A;
+}
+::-webkit-scrollbar-thumb {
+  background: #252e3b;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B6FF00;
+}
+
+/* Strict reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
